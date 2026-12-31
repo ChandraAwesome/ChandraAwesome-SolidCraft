@@ -31,8 +31,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for name in spring-animation.gif coilover-animation.gif damper-animation.gif; do
-            gh api "repos/$GH_REPO/contents/docs/$name?ref=$RELEASE_COMMIT" -H "Accept: application/vnd.github.raw+json" > "$name"
-            test -s "$name"
-            gh release upload v0.5.2 "$name" --clobber
-          done
+          gh api "repos/$GH_REPO/git/blobs/8a73a244181b73b55fc6724458ffbb5fc9b6646f" --jq '.content' | base64 --decode > "spring-animation.gif"
+          test -s "spring-animation.gif"
+          gh release upload v0.5.2 "spring-animation.gif" --clobber
+          gh api "repos/$GH_REPO/git/blobs/55a3e0129b429bc398e5ee342048e56da6d9b17b" --jq '.content' | base64 --decode > "coilover-animation.gif"
+          test -s "coilover-animation.gif"
+          gh release upload v0.5.2 "coilover-animation.gif" --clobber
+          gh api "repos/$GH_REPO/git/blobs/d55671817a8645f77af8131671a5f1172b683ea2" --jq '.content' | base64 --decode > "damper-animation.gif"
+          test -s "damper-animation.gif"
+          gh release upload v0.5.2 "damper-animation.gif" --clobber
