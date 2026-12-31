@@ -80,14 +80,6 @@ To change dimensions, regenerate with the revised settings and a unique name. Ed
 
 `src/lib.rs` implements generation and validation; `plugin.json` defines the form and command allowlist. `VALIDATION.md` records the checks. Build using `build.ps1` with Rust, the `wasm32-unknown-unknown` target and `wasm-tools` installed. `Cargo.lock` pins dependencies. Third-party notices are included.
 
-## Workshop listing
-
-This repository includes `solidcraft-workshop.json` on `main`. The package and static gallery images use repository paths. Animated previews are attached to the `v0.5.2` release by GitHub Actions and referenced as release assets in the Workshop manifest. For an existing listing, use Workshop Refresh to load the updated gallery.
-
-After the release succeeds, sign into [SolidCraft Workshop](https://workshop.solidcraft.io/publish), choose **List from GitHub**, enter `ChandraAwesome/ChandraAwesome-SolidCraft`, and run **Check** before listing it. The listing is not submitted automatically by this repository.
-
-The minimum app version is conservatively set to 0.78.0, the local CLI version used for package validation. Requested additional Workshop permissions are empty: the plugin declares its normal CAD command allowlist, with no file, network, clock or settings grants.
-
 ## License
 
 Original plugin code and guide illustrations are MIT licensed; see [LICENSE](LICENSE). Third-party components retain the licenses recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE-SolidCraft-MIT.txt](LICENSE-SolidCraft-MIT.txt).
