@@ -1,4 +1,4 @@
-# Spring Generator 0.5.2
+# Spring Generator v.1
 
 A native SolidCraft plugin with three assembly types: **Spring only**, **Eye-to-eye hydraulic damper**, and **Eye-to-eye coilover**. Each generated assembly has one native **Stroke** slider. A coilover's rod, piston, upper eye, upper seat and spring move together.
 
