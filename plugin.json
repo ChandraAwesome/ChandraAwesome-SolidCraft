@@ -1,0 +1,729 @@
+{
+  "id": "spring-animation",
+  "name": "Spring Generator",
+  "version": "0.5.2",
+  "description": "Spring, damper and coilover generator with question-mark input labels, text help and illustrated guides.",
+  "capabilities": [
+    "commands@0.1"
+  ],
+  "runtime": {
+    "module": "spring-animation.wasm",
+    "entries": [
+      {
+        "name": "create",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Spring Generator",
+          "additionalProperties": false,
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "assembly": {
+              "type": "string",
+              "title": "Assembly type ?",
+              "default": "spring",
+              "oneOf": [
+                {
+                  "const": "spring",
+                  "title": "Spring only"
+                },
+                {
+                  "const": "damper",
+                  "title": "Eye-to-eye hydraulic damper"
+                },
+                {
+                  "const": "coilover",
+                  "title": "Eye-to-eye coilover"
+                }
+              ],
+              "description": "Choose a spring, a hydraulic damper, or a damper with a spring (coilover).",
+              "x-solidcraft-section": "Setup",
+              "x-solidcraft-section-open": true
+            },
+            "guide_spring": {
+              "type": "string",
+              "title": "Picture guide \u2014 choose an input ?",
+              "default": "mean_diameter",
+              "description": "One setting per picture. Choose its field name; clear search to see the large picture. This does not change your model.",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "eq": "spring"
+              },
+              "oneOf": [
+                {
+                  "const": "assembly",
+                  "title": "Assembly type",
+                  "x-solidcraft-image": "guides/assembly.png"
+                },
+                {
+                  "const": "name",
+                  "title": "Assembly name",
+                  "x-solidcraft-image": "guides/name.png"
+                },
+                {
+                  "const": "pitch_profile",
+                  "title": "Pitch profile",
+                  "x-solidcraft-image": "guides/pitch_profile.png"
+                },
+                {
+                  "const": "ends",
+                  "title": "End style",
+                  "x-solidcraft-image": "guides/ends.png"
+                },
+                {
+                  "const": "mean_diameter",
+                  "title": "Mean coil diameter",
+                  "x-solidcraft-image": "guides/mean_diameter.png"
+                },
+                {
+                  "const": "wire_diameter",
+                  "title": "Round wire diameter",
+                  "x-solidcraft-image": "guides/wire_diameter.png"
+                },
+                {
+                  "const": "active_turns",
+                  "title": "Active turns",
+                  "x-solidcraft-image": "guides/active_turns.png"
+                },
+                {
+                  "const": "rest_height",
+                  "title": "Neutral seat-to-seat height",
+                  "x-solidcraft-image": "guides/rest_height.png"
+                },
+                {
+                  "const": "minimum_height",
+                  "title": "Minimum seat-to-seat height",
+                  "x-solidcraft-image": "guides/minimum_height.png"
+                },
+                {
+                  "const": "maximum_height",
+                  "title": "Maximum seat-to-seat height",
+                  "x-solidcraft-image": "guides/maximum_height.png"
+                },
+                {
+                  "const": "pitch_ratio",
+                  "title": "Last / first active-turn pitch",
+                  "x-solidcraft-image": "guides/pitch_ratio.png"
+                },
+                {
+                  "const": "hand",
+                  "title": "Winding",
+                  "x-solidcraft-image": "guides/hand.png"
+                },
+                {
+                  "const": "finish",
+                  "title": "Appearance",
+                  "x-solidcraft-image": "guides/finish.png"
+                },
+                {
+                  "const": "ground_bottom",
+                  "title": "Ground bottom",
+                  "x-solidcraft-image": "guides/ground_bottom.png"
+                },
+                {
+                  "const": "create_study",
+                  "title": "Add a preview motion study",
+                  "x-solidcraft-image": "guides/create_study.png"
+                }
+              ]
+            },
+            "guide_damper": {
+              "type": "string",
+              "title": "Picture guide \u2014 choose an input ?",
+              "default": "closed_eye_length",
+              "description": "One setting per picture. Choose its field name; clear search to see the large picture. This does not change your model.",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "eq": "damper"
+              },
+              "oneOf": [
+                {
+                  "const": "assembly",
+                  "title": "Assembly type",
+                  "x-solidcraft-image": "guides/assembly.png"
+                },
+                {
+                  "const": "name",
+                  "title": "Assembly name",
+                  "x-solidcraft-image": "guides/name.png"
+                },
+                {
+                  "const": "ground_bottom",
+                  "title": "Ground bottom",
+                  "x-solidcraft-image": "guides/ground_bottom.png"
+                },
+                {
+                  "const": "create_study",
+                  "title": "Add a preview motion study",
+                  "x-solidcraft-image": "guides/create_study.png"
+                },
+                {
+                  "const": "closed_eye_length",
+                  "title": "Closed eye-to-eye length",
+                  "x-solidcraft-image": "guides/closed_eye_length.png"
+                },
+                {
+                  "const": "damper_stroke",
+                  "title": "Rated damper stroke",
+                  "x-solidcraft-image": "guides/damper_stroke.png"
+                },
+                {
+                  "const": "neutral_extension",
+                  "title": "Neutral extension (damper only)",
+                  "x-solidcraft-image": "guides/neutral_extension.png"
+                },
+                {
+                  "const": "body_diameter",
+                  "title": "Damper body diameter",
+                  "x-solidcraft-image": "guides/body_diameter.png"
+                },
+                {
+                  "const": "rod_diameter",
+                  "title": "Rod diameter",
+                  "x-solidcraft-image": "guides/rod_diameter.png"
+                },
+                {
+                  "const": "eye_diameter",
+                  "title": "Mounting eye outer diameter",
+                  "x-solidcraft-image": "guides/eye_diameter.png"
+                },
+                {
+                  "const": "pin_diameter",
+                  "title": "Mounting pin bore diameter",
+                  "x-solidcraft-image": "guides/pin_diameter.png"
+                },
+                {
+                  "const": "eye_width",
+                  "title": "Mounting eye width",
+                  "x-solidcraft-image": "guides/eye_width.png"
+                }
+              ]
+            },
+            "guide_coilover": {
+              "type": "string",
+              "title": "Picture guide \u2014 choose an input ?",
+              "default": "closed_eye_length",
+              "description": "One setting per picture. Choose its field name; clear search to see the large picture. This does not change your model.",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "eq": "coilover"
+              },
+              "oneOf": [
+                {
+                  "const": "assembly",
+                  "title": "Assembly type",
+                  "x-solidcraft-image": "guides/assembly.png"
+                },
+                {
+                  "const": "name",
+                  "title": "Assembly name",
+                  "x-solidcraft-image": "guides/name.png"
+                },
+                {
+                  "const": "pitch_profile",
+                  "title": "Pitch profile",
+                  "x-solidcraft-image": "guides/pitch_profile.png"
+                },
+                {
+                  "const": "ends",
+                  "title": "End style",
+                  "x-solidcraft-image": "guides/ends.png"
+                },
+                {
+                  "const": "mean_diameter",
+                  "title": "Mean coil diameter",
+                  "x-solidcraft-image": "guides/mean_diameter.png"
+                },
+                {
+                  "const": "wire_diameter",
+                  "title": "Round wire diameter",
+                  "x-solidcraft-image": "guides/wire_diameter.png"
+                },
+                {
+                  "const": "active_turns",
+                  "title": "Active turns",
+                  "x-solidcraft-image": "guides/active_turns.png"
+                },
+                {
+                  "const": "rest_height",
+                  "title": "Neutral seat-to-seat height",
+                  "x-solidcraft-image": "guides/rest_height.png"
+                },
+                {
+                  "const": "minimum_height",
+                  "title": "Minimum seat-to-seat height",
+                  "x-solidcraft-image": "guides/minimum_height.png"
+                },
+                {
+                  "const": "maximum_height",
+                  "title": "Maximum seat-to-seat height",
+                  "x-solidcraft-image": "guides/maximum_height.png"
+                },
+                {
+                  "const": "pitch_ratio",
+                  "title": "Last / first active-turn pitch",
+                  "x-solidcraft-image": "guides/pitch_ratio.png"
+                },
+                {
+                  "const": "hand",
+                  "title": "Winding",
+                  "x-solidcraft-image": "guides/hand.png"
+                },
+                {
+                  "const": "finish",
+                  "title": "Appearance",
+                  "x-solidcraft-image": "guides/finish.png"
+                },
+                {
+                  "const": "ground_bottom",
+                  "title": "Ground bottom",
+                  "x-solidcraft-image": "guides/ground_bottom.png"
+                },
+                {
+                  "const": "create_study",
+                  "title": "Add a preview motion study",
+                  "x-solidcraft-image": "guides/create_study.png"
+                },
+                {
+                  "const": "closed_eye_length",
+                  "title": "Closed eye-to-eye length",
+                  "x-solidcraft-image": "guides/closed_eye_length.png"
+                },
+                {
+                  "const": "damper_stroke",
+                  "title": "Rated damper stroke",
+                  "x-solidcraft-image": "guides/damper_stroke.png"
+                },
+                {
+                  "const": "body_diameter",
+                  "title": "Damper body diameter",
+                  "x-solidcraft-image": "guides/body_diameter.png"
+                },
+                {
+                  "const": "rod_diameter",
+                  "title": "Rod diameter",
+                  "x-solidcraft-image": "guides/rod_diameter.png"
+                },
+                {
+                  "const": "eye_diameter",
+                  "title": "Mounting eye outer diameter",
+                  "x-solidcraft-image": "guides/eye_diameter.png"
+                },
+                {
+                  "const": "pin_diameter",
+                  "title": "Mounting pin bore diameter",
+                  "x-solidcraft-image": "guides/pin_diameter.png"
+                },
+                {
+                  "const": "eye_width",
+                  "title": "Mounting eye width",
+                  "x-solidcraft-image": "guides/eye_width.png"
+                }
+              ]
+            },
+            "name": {
+              "type": "string",
+              "title": "Assembly name ?",
+              "default": "Spring",
+              "minLength": 1,
+              "maxLength": 40,
+              "description": "Names the generated parts and Stroke joint. Use a different name for each assembly."
+            },
+            "mean_diameter": {
+              "type": "number",
+              "title": "Mean coil diameter ?",
+              "default": 50,
+              "minimum": 2,
+              "maximum": 500,
+              "unit": "mm",
+              "description": "Measured between wire centerlines. Outside diameter = mean diameter + wire diameter.",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              },
+              "x-solidcraft-section": "Spring geometry",
+              "x-solidcraft-section-open": true
+            },
+            "wire_diameter": {
+              "type": "number",
+              "title": "Round wire diameter ?",
+              "default": 4,
+              "minimum": 0.2,
+              "maximum": 50,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              },
+              "description": "Thickness of the round wire itself."
+            },
+            "active_turns": {
+              "type": "integer",
+              "title": "Active turns ?",
+              "default": 6,
+              "minimum": 1,
+              "maximum": 12,
+              "description": "Number of moving full coils. Closed end styles add two inactive end coils.",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              }
+            },
+            "pitch_profile": {
+              "type": "string",
+              "title": "Pitch profile ?",
+              "default": "uniform",
+              "oneOf": [
+                {
+                  "const": "uniform",
+                  "title": "Uniform pitch"
+                },
+                {
+                  "const": "variable",
+                  "title": "Variable pitch \u2014 graded by turn"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              },
+              "description": "Uniform gives equal turn spacing. Variable gradually changes spacing from first to last turn."
+            },
+            "pitch_ratio": {
+              "type": "number",
+              "title": "Last / first active-turn pitch ?",
+              "default": 2,
+              "minimum": 0.5,
+              "maximum": 3,
+              "description": "Last turn pitch divided by first turn pitch. A value of 2 means twice the spacing at the last turn.",
+              "x-solidcraft-visible-when": {
+                "all": [
+                  {
+                    "field": "assembly",
+                    "in": [
+                      "spring",
+                      "coilover"
+                    ]
+                  },
+                  {
+                    "field": "pitch_profile",
+                    "eq": "variable"
+                  }
+                ]
+              }
+            },
+            "ends": {
+              "type": "string",
+              "title": "End style ?",
+              "default": "closed_ground",
+              "oneOf": [
+                {
+                  "const": "closed_ground",
+                  "title": "Closed and ground"
+                },
+                {
+                  "const": "closed",
+                  "title": "Closed, unground"
+                },
+                {
+                  "const": "open",
+                  "title": "Open ends"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              },
+              "description": "Open ends, closed end coils, or closed ends ground to flat bearing faces."
+            },
+            "hand": {
+              "type": "string",
+              "title": "Winding ?",
+              "default": "right",
+              "oneOf": [
+                {
+                  "const": "right",
+                  "title": "Right hand"
+                },
+                {
+                  "const": "left",
+                  "title": "Left hand"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              },
+              "description": "Direction in which the wire winds around the spring axis: right hand or left hand."
+            },
+            "finish": {
+              "type": "string",
+              "title": "Appearance ?",
+              "default": "red",
+              "oneOf": [
+                {
+                  "const": "red",
+                  "title": "Red coating"
+                },
+                {
+                  "const": "black",
+                  "title": "Black coating"
+                },
+                {
+                  "const": "steel",
+                  "title": "Steel"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              },
+              "description": "Spring wire color and surface appearance. Does not change dimensions or motion."
+            },
+            "rest_height": {
+              "type": "number",
+              "title": "Neutral seat-to-seat height ?",
+              "default": 90,
+              "minimum": 0.1,
+              "maximum": 2000,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              },
+              "description": "Starting distance between the spring seats. The Stroke slider reads zero here.",
+              "x-solidcraft-section": "Spring travel",
+              "x-solidcraft-section-open": true
+            },
+            "minimum_height": {
+              "type": "number",
+              "title": "Minimum seat-to-seat height ?",
+              "default": 65,
+              "minimum": 0.1,
+              "maximum": 2000,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              },
+              "description": "Smallest allowed distance between spring seats: the most compressed position."
+            },
+            "maximum_height": {
+              "type": "number",
+              "title": "Maximum seat-to-seat height ?",
+              "default": 105,
+              "minimum": 0.1,
+              "maximum": 2000,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "spring",
+                  "coilover"
+                ]
+              },
+              "description": "Largest allowed distance between spring seats: the most extended position."
+            },
+            "closed_eye_length": {
+              "type": "number",
+              "title": "Closed eye-to-eye length ?",
+              "default": 115,
+              "minimum": 1,
+              "maximum": 2000,
+              "unit": "mm",
+              "description": "Distance between mounting-hole centers when fully compressed. For a coilover, this is at minimum spring height.",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "damper",
+                  "coilover"
+                ]
+              },
+              "x-solidcraft-section": "Damper",
+              "x-solidcraft-section-open": true
+            },
+            "damper_stroke": {
+              "type": "number",
+              "title": "Rated damper stroke ?",
+              "default": 40,
+              "minimum": 0.1,
+              "maximum": 500,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "damper",
+                  "coilover"
+                ]
+              },
+              "description": "Total extension available from fully closed. For a coilover, this must cover maximum minus minimum spring height."
+            },
+            "neutral_extension": {
+              "type": "number",
+              "title": "Neutral extension (damper only) ?",
+              "default": 25,
+              "minimum": 0,
+              "maximum": 500,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "eq": "damper"
+              },
+              "description": "Starting extension measured from fully closed. Must be between zero and the rated damper stroke."
+            },
+            "body_diameter": {
+              "type": "number",
+              "title": "Damper body diameter ?",
+              "default": 24,
+              "minimum": 10,
+              "maximum": 200,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "damper",
+                  "coilover"
+                ]
+              },
+              "description": "Outside diameter of the thick damper housing."
+            },
+            "rod_diameter": {
+              "type": "number",
+              "title": "Rod diameter ?",
+              "default": 8,
+              "minimum": 2,
+              "maximum": 100,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "damper",
+                  "coilover"
+                ]
+              },
+              "description": "Diameter of the slender rod that slides into the housing."
+            },
+            "eye_diameter": {
+              "type": "number",
+              "title": "Mounting eye outer diameter ?",
+              "default": 20,
+              "minimum": 8,
+              "maximum": 100,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "damper",
+                  "coilover"
+                ]
+              },
+              "description": "Outside diameter of each circular mounting eye.",
+              "x-solidcraft-section": "Mounting eyes",
+              "x-solidcraft-section-open": true
+            },
+            "pin_diameter": {
+              "type": "number",
+              "title": "Mounting pin bore diameter ?",
+              "default": 8,
+              "minimum": 2,
+              "maximum": 50,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "damper",
+                  "coilover"
+                ]
+              },
+              "description": "Hole diameter through each eye bushing. Match it to your mounting pin."
+            },
+            "eye_width": {
+              "type": "number",
+              "title": "Mounting eye width ?",
+              "default": 12,
+              "minimum": 4,
+              "maximum": 100,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "assembly",
+                "in": [
+                  "damper",
+                  "coilover"
+                ]
+              },
+              "description": "Thickness of the eye along the pin axis. The bushing projects 1 mm beyond each side."
+            },
+            "ground_bottom": {
+              "type": "boolean",
+              "title": "Ground bottom ?",
+              "default": true,
+              "description": "On holds the bottom fixed. Turn off when your machine assembly will locate both ends.",
+              "x-solidcraft-section": "Assembly controls",
+              "x-solidcraft-section-open": true
+            },
+            "create_study": {
+              "type": "boolean",
+              "title": "Add a preview motion study ?",
+              "default": false,
+              "description": "Adds an optional compress-and-extend animation. The Stroke slider works without it."
+            }
+          },
+          "x-solidcraft-sections": "collapsible"
+        }
+      }
+    ],
+    "commands": [
+      "appearance.assign",
+      "component.activate",
+      "component.create",
+      "component.move_bodies",
+      "construct.plane.offset",
+      "construct.point.vertex",
+      "inspect.interference",
+      "joint.create",
+      "joint.drive",
+      "joint.list",
+      "joint.motion_link",
+      "joint.origin",
+      "motion.study",
+      "occurrence.ground",
+      "occurrence.move",
+      "solid.coil",
+      "solid.cylinder",
+      "solid.split_body"
+    ],
+    "limits": {
+      "fuel": 10000000,
+      "memory_mib": 64,
+      "host_calls": 256,
+      "deadline_ms": 5000
+    }
+  }
+}

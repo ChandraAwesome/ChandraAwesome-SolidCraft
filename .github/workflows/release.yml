@@ -1,0 +1,25 @@
+name: Publish Spring Generator v0.5.2
+on:
+  push:
+    branches: [main]
+    paths: [solidcraft-workshop.json, .github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create version tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v0.5.2 > /dev/null 2>&1; then
+            echo "Release v0.5.2 already exists; leaving it unchanged."
+          else
+            gh release create v0.5.2 --target "$RELEASE_COMMIT" --title "Spring Generator v0.5.2" --notes "Spring-only, hydraulic damper and coilover assemblies with one Stroke slider, illustrated input guides and question-mark text help. Install downloads/spring-generator-0.5.2.zip from this tag. Includes the SolidCraft Workshop listing manifest."
+          fi

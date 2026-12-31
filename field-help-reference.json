@@ -1,0 +1,121 @@
+{
+  "purpose": "Developer reference only. Not a SolidCraft manifest extension; current host does not consume this file.",
+  "entry": "create",
+  "fields": {
+    "assembly": {
+      "label": "Assembly type ?",
+      "text": "Choose a spring, a hydraulic damper, or a damper with a spring (coilover).",
+      "image": "guides/assembly.png"
+    },
+    "name": {
+      "label": "Assembly name ?",
+      "text": "Names the generated parts and Stroke joint. Use a different name for each assembly.",
+      "image": "guides/name.png"
+    },
+    "mean_diameter": {
+      "label": "Mean coil diameter ?",
+      "text": "Measured between wire centerlines. Outside diameter = mean diameter + wire diameter.",
+      "image": "guides/mean_diameter.png"
+    },
+    "wire_diameter": {
+      "label": "Round wire diameter ?",
+      "text": "Thickness of the round wire itself.",
+      "image": "guides/wire_diameter.png"
+    },
+    "active_turns": {
+      "label": "Active turns ?",
+      "text": "Number of moving full coils. Closed end styles add two inactive end coils.",
+      "image": "guides/active_turns.png"
+    },
+    "pitch_profile": {
+      "label": "Pitch profile ?",
+      "text": "Uniform gives equal turn spacing. Variable gradually changes spacing from first to last turn.",
+      "image": "guides/pitch_profile.png"
+    },
+    "pitch_ratio": {
+      "label": "Last / first active-turn pitch ?",
+      "text": "Last turn pitch divided by first turn pitch. A value of 2 means twice the spacing at the last turn.",
+      "image": "guides/pitch_ratio.png"
+    },
+    "ends": {
+      "label": "End style ?",
+      "text": "Open ends, closed end coils, or closed ends ground to flat bearing faces.",
+      "image": "guides/ends.png"
+    },
+    "hand": {
+      "label": "Winding ?",
+      "text": "Direction in which the wire winds around the spring axis: right hand or left hand.",
+      "image": "guides/hand.png"
+    },
+    "finish": {
+      "label": "Appearance ?",
+      "text": "Spring wire color and surface appearance. Does not change dimensions or motion.",
+      "image": "guides/finish.png"
+    },
+    "rest_height": {
+      "label": "Neutral seat-to-seat height ?",
+      "text": "Starting distance between the spring seats. The Stroke slider reads zero here.",
+      "image": "guides/rest_height.png"
+    },
+    "minimum_height": {
+      "label": "Minimum seat-to-seat height ?",
+      "text": "Smallest allowed distance between spring seats: the most compressed position.",
+      "image": "guides/minimum_height.png"
+    },
+    "maximum_height": {
+      "label": "Maximum seat-to-seat height ?",
+      "text": "Largest allowed distance between spring seats: the most extended position.",
+      "image": "guides/maximum_height.png"
+    },
+    "closed_eye_length": {
+      "label": "Closed eye-to-eye length ?",
+      "text": "Distance between mounting-hole centers when fully compressed. For a coilover, this is at minimum spring height.",
+      "image": "guides/closed_eye_length.png"
+    },
+    "damper_stroke": {
+      "label": "Rated damper stroke ?",
+      "text": "Total extension available from fully closed. For a coilover, this must cover maximum minus minimum spring height.",
+      "image": "guides/damper_stroke.png"
+    },
+    "neutral_extension": {
+      "label": "Neutral extension (damper only) ?",
+      "text": "Starting extension measured from fully closed. Must be between zero and the rated damper stroke.",
+      "image": "guides/neutral_extension.png"
+    },
+    "body_diameter": {
+      "label": "Damper body diameter ?",
+      "text": "Outside diameter of the thick damper housing.",
+      "image": "guides/body_diameter.png"
+    },
+    "rod_diameter": {
+      "label": "Rod diameter ?",
+      "text": "Diameter of the slender rod that slides into the housing.",
+      "image": "guides/rod_diameter.png"
+    },
+    "eye_diameter": {
+      "label": "Mounting eye outer diameter ?",
+      "text": "Outside diameter of each circular mounting eye.",
+      "image": "guides/eye_diameter.png"
+    },
+    "pin_diameter": {
+      "label": "Mounting pin bore diameter ?",
+      "text": "Hole diameter through each eye bushing. Match it to your mounting pin.",
+      "image": "guides/pin_diameter.png"
+    },
+    "eye_width": {
+      "label": "Mounting eye width ?",
+      "text": "Thickness of the eye along the pin axis. The bushing projects 1 mm beyond each side.",
+      "image": "guides/eye_width.png"
+    },
+    "ground_bottom": {
+      "label": "Ground bottom ?",
+      "text": "On holds the bottom fixed. Turn off when your machine assembly will locate both ends.",
+      "image": "guides/ground_bottom.png"
+    },
+    "create_study": {
+      "label": "Add a preview motion study ?",
+      "text": "Adds an optional compress-and-extend animation. The Stroke slider works without it.",
+      "image": "guides/create_study.png"
+    }
+  }
+}
