@@ -29,6 +29,18 @@
     {
       "path": "docs/damper.png",
       "role": "image"
+    },
+    {
+      "asset": "spring-animation.gif",
+      "role": "image"
+    },
+    {
+      "asset": "coilover-animation.gif",
+      "role": "image"
+    },
+    {
+      "asset": "damper-animation.gif",
+      "role": "image"
     }
   ]
 }

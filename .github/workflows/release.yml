@@ -2,7 +2,7 @@ name: Publish Spring Generator v0.5.2
 on:
   push:
     branches: [main]
-    paths: [solidcraft-workshop.json, .github/workflows/release.yml]
+    paths: [solidcraft-workshop.json, .github/workflows/release.yml, "docs/*-animation.gif"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,3 +23,16 @@ jobs:
           else
             gh release create v0.5.2 --target "$RELEASE_COMMIT" --title "Spring Generator v0.5.2" --notes "Spring-only, hydraulic damper and coilover assemblies with one Stroke slider, illustrated input guides and question-mark text help. Install downloads/spring-generator-0.5.2.zip from this tag. Includes the SolidCraft Workshop listing manifest."
           fi
+      - name: Attach animated Workshop previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in spring-animation.gif coilover-animation.gif damper-animation.gif; do
+            gh api "repos/$GH_REPO/contents/docs/$name?ref=$RELEASE_COMMIT" -H "Accept: application/vnd.github.raw+json" > "$name"
+            test -s "$name"
+            gh release upload v0.5.2 "$name" --clobber
+          done
